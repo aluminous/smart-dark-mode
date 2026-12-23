@@ -29,11 +29,11 @@ canvas-based editors and unusual layouts.
 
 ## How it works
 
-1. A small grid of points across the visible viewport is sampled after the page loads.
-2. Composited background colors are converted to relative luminance and compared with the selected threshold.
-3. When inversion is needed, the document receives an `invert(1) hue-rotate(180deg)` filter with optional brightness and contrast correction.
-4. Media receives a counter-filter so photos, video, and embedded content remain natural.
-5. Built-in and custom site rules apply last, allowing explicit choices to override automatic behavior.
+1. After the page loads, the extension samples a small grid of points across the visible viewport.
+2. It converts composited background colors to relative luminance and compares them with the selected threshold.
+3. When inversion is needed, it applies an `invert(1) hue-rotate(180deg)` filter to the document, with optional brightness and contrast correction.
+4. It applies a counter-filter to media so photos, video, and embedded content keep their original appearance.
+5. It applies built-in and custom site rules last, so explicit choices can override automatic behavior.
 
 The extension remembers the last automatic result for each origin to reduce flashes during navigation.
 
@@ -45,15 +45,15 @@ Rules use ordinary CSS selectors and are scoped to the current origin.
 | --- | --- |
 | **Preserve** | Counter-inverts matching elements so they retain their original appearance. |
 | **Invert** | Leaves matching elements under the page inversion. Useful for canvas-based document surfaces. |
-| **Built-in** | A shipped compatibility rule for the current page. It can be disabled from the popup. |
+| **Built-in** | A shipped compatibility rule for the current page. You can disable it from the popup. |
 
-The element picker previews matches in pink before saving. Multiple checked selectors are stored as one comma-separated rule that matches any of them. Explicit custom rules take precedence over built-in rules and media defaults, including when **Invert images** is enabled.
+The element picker previews matches in pink before saving. The extension stores multiple checked selectors as one comma-separated rule that matches any of them. Explicit custom rules take precedence over built-in rules and media defaults, including when **Invert images** is enabled.
 
 ## Install locally
 
 ### Firefox
 
-Temporary installation:
+To install the extension temporarily:
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Select **Load Temporary Add-on…**.
@@ -79,7 +79,7 @@ Then open `chrome://extensions`, enable **Developer mode**, choose **Load unpack
 
 ## Permissions and privacy
 
-Smart Dark Mode processes pages entirely in the browser. Settings and per-site choices are saved with extension storage and are not sent anywhere.
+Smart Dark Mode processes pages entirely in the browser. The extension saves settings and per-site choices with extension storage and does not send them anywhere.
 
 | Permission | Why it is used |
 | --- | --- |
@@ -88,7 +88,7 @@ Smart Dark Mode processes pages entirely in the browser. Settings and per-site c
 | `contextMenus` | Adds **Reset site to Automatic** to the toolbar-button menu. |
 | `<all_urls>` | Allows the content script to detect and transform pages where the extension is enabled. |
 
-The extension contains no analytics, telemetry, advertising, remote scripts, or network requests. The Firefox manifest explicitly declares no data collection.
+The extension contains no analytics, telemetry, advertising, remote scripts, or network requests. The Firefox manifest declares no data collection.
 
 ## Development
 
@@ -114,7 +114,7 @@ npm run build:chrome    # dist/chrome/*.zip
 npm run build           # both release archives
 ```
 
-PNG toolbar icons are generated from the SVG source during staging and builds. Browser-specific release manifests live in `manifests/`; the root manifest is used for Firefox development.
+The staging and build scripts generate PNG toolbar icons from the SVG source. Browser-specific release manifests are in `manifests/`. The root manifest is used for Firefox development.
 
 ### Project layout
 
@@ -137,7 +137,7 @@ scripts/         build, icon, and store-publishing helpers
 - `mixed-media.html` checks media restoration.
 - `site-rules.html` exercises the selector picker and custom preserve rules.
 - `shadow-dom.html` covers early, late, nested, and closed Shadow DOM.
-- `complex-layouts.html` covers iframes, authored filters, inline SVG, dialogs, fixed/sticky positioning, and legacy markup.
+- `complex-layouts.html` covers iframes, authored filters, inline SVG, dialogs, fixed and sticky positioning, and legacy markup.
 - `legacy-frameset.html` checks old `<frameset>` and `<frame>` applications.
 
 </details>
@@ -148,13 +148,13 @@ GitHub Actions validates and builds both browser packages on pushes and pull req
 
 ## Known limitations
 
-Smart Dark Mode intentionally uses a page-level CSS filter for broad, fast coverage. Some complex compositing cases cannot be perfectly restored.
+Smart Dark Mode uses a page-level CSS filter by design, for broad, fast coverage. It cannot perfectly restore some complex compositing cases.
 
 - CSS background images cannot be independently counter-inverted.
 - Cross-origin iframes and nested filtered content may need a site rule.
 - Restoring media replaces its authored `filter` property while inversion is active.
 - Open shadow roots attached more than ten seconds after activation may be missed if no light-DOM mutation accompanies them.
-- Closed shadow roots cannot be inspected; preserve their host with a custom rule or `data-auto-dark-mode-exempt`.
+- The extension cannot inspect closed shadow roots. Preserve their host with a custom rule or `data-auto-dark-mode-exempt`.
 
 ## License
 
