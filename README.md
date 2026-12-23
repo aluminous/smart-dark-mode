@@ -158,4 +158,4 @@ Smart Dark Mode intentionally uses a page-level CSS filter for broad, fast cover
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
